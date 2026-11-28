@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentimentos | ENTRE NÓS.</title>
+
+    <style>
+
+        /* CONFIGURAÇÕES GERAIS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bege: #eee9df;
+            --fundo: #f8f6f1;
+            --vermelho: #a52d32;
+            --texto: #292929;
+            --branco: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+
+        /* CABEÇALHO */
+
+        header {
+            background: var(--fundo);
+            border-bottom: 1px solid #e5dfd5;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .cabecalho {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 5%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .identidade {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--texto);
+        }
+
+        .logo-central {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .identidade span {
+            font-size: 19px;
+            letter-spacing: 2px;
+        }
+
+        .identidade strong {
+            color: var(--vermelho);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto);
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--vermelho);
+        }
+
+
+        /* APRESENTAÇÃO */
+
+        .apresentacao {
+            background: var(--bege);
+            padding: 85px 7%;
+            text-align: center;
+        }
+
+        .etiqueta {
+            color: var(--vermelho);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .apresentacao h1 {
+            font-size: clamp(32px, 6vw, 55px);
+            line-height: 1.2;
+            margin: 18px 0;
+        }
+
+        .apresentacao h1 span {
+            color: var(--vermelho);
+        }
+
+        .apresentacao p {
+            max-width: 570px;
+            margin: auto;
+            font-size: 15px;
+            color: #555;
+        }
+
+
+        /* SENTIMENTOS */
+
+        .sentimentos {
+            max-width: 1050px;
+            margin: auto;
+            padding: 75px 6%;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .titulo-secao p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .grade-sentimentos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .sentimento {
+            background: var(--branco);
+            border: 1px solid #e7e1d8;
+            border-radius: 9px;
+            padding: 25px 12px;
+            cursor: pointer;
+            transition: .3s;
+            color: var(--texto);
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .sentimento:hover {
+            transform: translateY(-4px);
+            border-color: var(--vermelho);
+        }
+
+        .sentimento.ativo {
+            background: var(--vermelho);
+            color: white;
+            border-color: var(--vermelho);
+        }
+
+        .sentimento .emoji {
+            display: block;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .sentimento strong {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+
+        /* RESULTADO */
+
+        .resultado {
+            max-width: 720px;
+            margin: 45px auto 0;
+            background: white;
+            border-radius: 10px;
+            padding: 35px;
+            border-left: 5px solid var(--vermelho);
+            box-shadow: 0 5px 25px rgba(0,0,0,.04);
+            animation: aparecer .4s ease;
+        }
+
+        .resultado[hidden] {
+            display: none;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .resultado h3 {
+            font-size: 25px;
+            margin: 12px 0;
+            color: var(--vermelho);
+        }
+
+        .resultado p {
+            font-size: 14px;
+            margin: 12px 0;
+            color: #555;
+        }
+
+        .versiculo {
+            background: var(--bege);
+            padding: 18px;
+            border-radius: 7px;
+            margin: 22px 0;
+        }
+
+        .versiculo strong {
+            color: var(--vermelho);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .reflexao {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+        }
+
+        .reflexao strong {
+            color: var(--texto);
+        }
+
+
+        /* DEVOCIONAL */
+
+        .convite {
+            background: #292929;
+            color: white;
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .convite h2 {
+            font-size: 30px;
+            margin: 15px 0;
+        }
+
+        .convite p {
+            max-width: 550px;
+            margin: auto;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .convite a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: var(--vermelho);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+
+        /* RODAPÉ */
+
+        footer {
+            background: var(--fundo);
+            padding: 35px 10%;
+            text-align: center;
+        }
+
+        footer h3 {
+            letter-spacing: 3px;
+        }
+
+        footer span {
+            color: var(--vermelho);
+        }
+
+        footer p {
+            color: #777;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 750px) {
+
+            .cabecalho {
+                flex-direction: column;
+            }
+
+            nav {
+                gap: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .grade-sentimentos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resultado {
+                padding: 25px 20px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .grade-sentimentos {
+                gap: 10px;
+            }
+
+            .sentimento {
+                padding: 20px 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <div class="cabecalho">
+
+            <a href="index.html" class="identidade">
+
+                <img
+                    src="imagens/logo-central.png"
+                    alt="Central Jovem"
+                    class="logo-central"
+                >
+
+                <span>ENTRE <strong>NÓS.</strong></span>
+
+            </a>
+
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="#sentimentos">Sentimentos</a>
+                <a href="#devocional">Devocional</a>
+                <a href="index.html#oracao">Oração</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="apresentacao">
+
+        <span class="etiqueta">UM ESPAÇO PARA VOCÊ</span>
+
+        <h1>
+            Como está o seu <span>coração?</span>
+        </h1>
+
+        <p>
+            Todos nós passamos por diferentes momentos.
+            Aqui, queremos convidar você a parar um pouquinho,
+            refletir e encontrar uma palavra na Bíblia
+            para acompanhar sua caminhada.
+        </p>
+
+    </section>
+
+
+    <!-- ESCOLHA DOS SENTIMENTOS -->
+
+    <main>
+
+        <section class="sentimentos" id="sentimentos">
+
+            <div class="titulo-secao">
+
+                <span class="etiqueta">ESCOLHA UMA OPÇÃO</span>
+
+                <h2>O que você está sentindo?</h2>
+
+                <p>
+                    Selecione o sentimento que mais representa
+                    o seu momento.
+                </p>
+
+            </div>
+
+
+            <div class="grade-sentimentos">
+
+                <button class="sentimento" data-tipo="ansiedade">
+                    <span class="emoji">🌧️</span>
+                    <strong>Ansiedade</strong>
+                </button>
+
+                <button class="sentimento" data-tipo="alegria">
+                    <span class="emoji">☀️</span>
+                    <strong>Alegria</strong>
+                </button>
+
+                <button class="sentimento" data-tipo="medo">
+                    <span class="emoji">🌙</span>
+                    <strong>Medo</strong>
+                </button>
+
+                <button class="sentimento" data-tipo="tristeza">
+                    <span class="emoji">☁️</span>
+                    <strong>Tristeza</strong>
+                </button>
+
+                <button class="sentimento" data-tipo="solidao">
+                    <span class="emoji">🕊️</span>
+                    <strong>Solidão</strong>
+                </button>
+
+                <button class="sentimento" data-tipo="gratidao">
+                    <span class="emoji">🤍</span>
+                    <strong>Gratidão</strong>
+                </button>
+
+                <button class="sentimento" data-tipo="cansaco">
+                    <span class="emoji">🌿</span>
+                    <strong>Cansaço</strong>
+                </button>
+
+                <button class="sentimento" data-tipo="esperanca">
+                    <span class="emoji">🌅</span>
+                    <strong>Esperança</strong>
+                </button>
+
+            </div>
+
+
+            <!-- CONTEÚDO QUE APARECE AO ESCOLHER -->
+
+            <div class="resultado" id="resultado" hidden>
+
+                <span class="etiqueta">UMA PALAVRA PARA SEU MOMENTO</span>
+
+                <h3 id="tituloResultado"></h3>
+
+                <p id="mensagemResultado"></p>
+
+                <div class="versiculo">
+
+                    <strong>UMA PASSAGEM PARA LER</strong>
+
+                    <p id="versiculoResultado"></p>
+
+                </div>
+
+                <div class="reflexao">
+
+                    <strong>PARA REFLETIR</strong>
+
+                    <p id="reflexaoResultado"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CONVITE FINAL -->
+
+    <section class="convite" id="devocional">
+
+        <span class="etiqueta">SUA CAMINHADA NÃO PARA AQUI</span>
+
+        <h2>Continue se conectando com Deus.</h2>
+
+        <p>
+            Separe um momento do seu dia para conversar
+            com Deus, conhecer Sua Palavra e fortalecer
+            sua fé.
+        </p>
+
+        <a href="index.html#devocional">
+            Conheça nossos devocionais
+        </a>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <h3>ENTRE <span>NÓS.</span></h3>
+
+        <p>Uma vida entrelaçada com Deus.</p>
+
+        <p>© 2026 ENTRE NÓS. | Central Jovem</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const conteudos = {
+
+            ansiedade: {
+                titulo: "Você não precisa carregar tudo sozinho.",
+                mensagem: "Existem momentos em que nossos pensamentos parecem não parar. Deus nos convida a apresentar nossas preocupações a Ele, um dia de cada vez.",
+                versiculo: "Filipenses 4:6-7",
+                reflexao: "O que tem ocupado seus pensamentos ultimamente? Existe algo que você gostaria de entregar a Deus em oração?"
+            },
+
+            alegria: {
+                titulo: "Celebre a alegria que vem de Deus!",
+                mensagem: "A alegria também é uma oportunidade de reconhecer o cuidado de Deus em nossa história. Valorize os momentos e as pequenas bênçãos.",
+                versiculo: "Filipenses 4:4",
+                reflexao: "Quais foram os momentos pelos quais você mais agradeceu a Deus nesta semana?"
+            },
+
+            medo: {
+                titulo: "Você pode encontrar força em Deus.",
+                mensagem: "Nem sempre sabemos o que acontecerá amanhã. Mas podemos buscar em Deus direção, coragem e confiança para continuar.",
+                versiculo: "Isaías 41:10",
+                reflexao: "Qual situação tem despertado medo em você? Converse com Deus sobre isso."
+            },
+
+            tristeza: {
+                titulo: "Seu sentimento merece acolhimento.",
+                mensagem: "Não precisamos esconder nossos sentimentos. Deus conhece nosso coração, e também podemos encontrar apoio em pessoas que nos amam e cuidam de nós.",
+                versiculo: "Salmos 34:18",
+                reflexao: "Você tem conversado com alguém de confiança sobre aquilo que está sentindo?"
+            },
+
+            solidao: {
+                titulo: "Você não precisa caminhar sozinho.",
+                mensagem: "Deus nos convida a viver em comunhão. Procure pessoas de confiança, permita-se construir amizades e compartilhar sua caminhada.",
+                versiculo: "Mateus 28:20",
+                reflexao: "Existe alguém com quem você gostaria de conversar ou se aproximar?"
+            },
+
+            gratidao: {
+                titulo: "Reconheça o cuidado de Deus.",
+                mensagem: "A gratidão nos ajuda a perceber que existem motivos para agradecer até nos dias mais comuns. Olhe para sua história com carinho.",
+                versiculo: "1 Tessalonicenses 5:18",
+                reflexao: "Quais são três coisas pelas quais você é grato hoje?"
+            },
+
+            cansaco: {
+                titulo: "Também existe tempo para descansar.",
+                mensagem: "Você não precisa resolver tudo de uma vez. Reconheça seus limites, procure apoio e encontre momentos de descanso.",
+                versiculo: "Mateus 11:28",
+                reflexao: "O que você precisa reorganizar ou compartilhar com alguém para não carregar tudo sozinho?"
+            },
+
+            esperanca: {
+                titulo: "Continue caminhando com esperança.",
+                mensagem: "Mesmo quando não conseguimos enxergar o caminho inteiro, podemos buscar em Deus esperança e direção para cada novo passo.",
+                versiculo: "Romanos 15:13",
+                reflexao: "Que área da sua vida você gostaria de colocar diante de Deus hoje?"
+            }
+
+        };
+
+
+        const botoes = document.querySelectorAll(".sentimento");
+
+        const resultado = document.getElementById("resultado");
+
+
+        botoes.forEach(botao => {
+
+            botao.addEventListener("click", () => {
+
+                const tipo = botao.dataset.tipo;
+
+                const conteudo = conteudos[tipo];
+
+                if (!conteudo) return;
+
+
+                // Atualiza o sentimento selecionado
+
+                botoes.forEach(item => {
+                    item.classList.remove("ativo");
+                    item.setAttribute("aria-pressed", "false");
+                });
+
+                botao.classList.add("ativo");
+                botao.setAttribute("aria-pressed", "true");
+
+
+                // Apresenta o conteúdo
+
+                document.getElementById("tituloResultado").textContent =
+                    conteudo.titulo;
+
+                document.getElementById("mensagemResultado").textContent =
+                    conteudo.mensagem;
+
+                document.getElementById("versiculoResultado").textContent =
+                    conteudo.versiculo;
+
+                document.getElementById("reflexaoResultado").textContent =
+                    conteudo.reflexao;
+
+
+                resultado.hidden = false;
+
+                resultado.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

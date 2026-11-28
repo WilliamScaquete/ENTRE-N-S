@@ -1,0 +1,854 @@
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bege: #eee9df;
+    --fundo: #f8f6f1;
+    --vermelho: #a52d32;
+    --texto: #292929;
+    --branco: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: var(--branco);
+    border-bottom: 1px solid #e8e3da;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.identidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-central {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+}
+
+.identidade span {
+    font-size: 19px;
+    letter-spacing: 2px;
+    color: var(--texto);
+}
+
+.identidade strong {
+    color: var(--vermelho);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--vermelho);
+}
+
+
+/* =====================================
+   ELEMENTOS GERAIS
+===================================== */
+
+section {
+    padding: 85px 8%;
+}
+
+.eyebrow,
+.etiqueta {
+    color: var(--vermelho);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.section-title h2,
+.devotional h2,
+.jesus h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 10px 0;
+}
+
+.btn,
+button {
+    background: var(--vermelho);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+button:hover,
+.btn:hover {
+    background: #812126;
+}
+
+
+/* =====================================
+   INÍCIO
+===================================== */
+
+.hero {
+    min-height: 520px;
+    background: var(--bege);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 8%;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 90px);
+    letter-spacing: 7px;
+    margin: 10px 0;
+}
+
+.hero h1 span,
+footer span {
+    color: var(--vermelho);
+}
+
+.hero-text {
+    max-width: 500px;
+    margin-bottom: 28px;
+}
+
+
+/* =====================================
+   SENTIMENTOS
+===================================== */
+
+.sentimentos {
+    background: var(--fundo);
+    padding: 85px 8%;
+}
+
+/* INTRODUÇÃO */
+
+.sentimentos-intro {
+    background: var(--bege);
+    padding: 65px 25px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 65px;
+}
+
+.sentimentos-intro h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 15px 0;
+}
+
+.sentimentos-intro h2 span {
+    color: var(--vermelho);
+}
+
+.sentimentos-intro p {
+    max-width: 570px;
+    margin: auto;
+    color: #555;
+    font-size: 14px;
+}
+
+/* CONTEÚDO */
+
+.sentimentos-conteudo {
+    max-width: 950px;
+    margin: auto;
+}
+
+.titulo-escolha {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo-escolha h3 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.titulo-escolha p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* GRADE */
+
+.grade-sentimentos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.sentimento {
+    background: var(--branco);
+    color: var(--texto);
+    border: 1px solid #e7e1d8;
+    border-radius: 9px;
+    padding: 25px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .3s;
+    text-align: center;
+}
+
+.sentimento:hover {
+    transform: translateY(-4px);
+    border-color: var(--vermelho);
+    background: var(--branco);
+    color: var(--texto);
+}
+
+.sentimento.ativo {
+    background: var(--vermelho);
+    color: white;
+    border-color: var(--vermelho);
+}
+
+.sentimento.ativo:hover {
+    background: #812126;
+    color: white;
+}
+
+.sentimento .emoji {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.sentimento strong {
+    font-size: 14px;
+}
+
+/* RESULTADO */
+
+.resultado-sentimento {
+    max-width: 720px;
+    margin: 45px auto 0;
+    background: white;
+    border-radius: 10px;
+    padding: 35px;
+    border-left: 5px solid var(--vermelho);
+    box-shadow: 0 5px 25px rgba(0,0,0,.04);
+    animation: aparecer .4s ease;
+}
+
+.resultado-sentimento[hidden] {
+    display: none;
+}
+
+.resultado-sentimento h3 {
+    font-size: 25px;
+    color: var(--vermelho);
+    margin: 12px 0;
+}
+
+.resultado-sentimento p {
+    font-size: 14px;
+    color: #555;
+    margin: 12px 0;
+}
+
+/* VERSÍCULO */
+
+.caixa-versiculo {
+    background: var(--bege);
+    padding: 18px;
+    border-radius: 7px;
+    margin: 22px 0;
+}
+
+.caixa-versiculo strong {
+    color: var(--vermelho);
+}
+
+/* REFLEXÃO */
+
+.caixa-reflexao {
+    border-top: 1px solid #eee;
+    padding-top: 18px;
+}
+
+.caixa-reflexao strong {
+    color: var(--texto);
+}
+
+/* ANIMAÇÃO */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   DEVOCIONAL
+===================================== */
+
+.devotional {
+    background: #292929;
+    color: white;
+    text-align: center;
+}
+
+.devotional h2 {
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.devotional-card {
+    background: white;
+    color: var(--texto);
+    max-width: 550px;
+    padding: 30px;
+    border-radius: 8px;
+    margin: 30px auto 0;
+}
+
+.devotional-card span {
+    display: block;
+    color: var(--vermelho);
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   PEDIDOS DE ORAÇÃO
+===================================== */
+
+.prayer-form,
+.login-form {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 9px;
+}
+
+.prayer-form label:not(.privacy),
+.login-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input:not([type="checkbox"]),
+textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.privacy {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.privacy input {
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.prayer-form button,
+.login-form button {
+    width: 100%;
+}
+
+.prayer-form small {
+    display: block;
+    margin-top: 15px;
+    color: #777;
+    font-size: 11px;
+}
+
+#mensagemFormulario,
+#mensagemLogin {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   CONHEÇA JESUS
+===================================== */
+
+.jesus {
+    background: var(--bege);
+    text-align: center;
+}
+
+.jesus p {
+    max-width: 600px;
+    margin: 15px auto;
+}
+
+
+/* =====================================
+   PAINEL ADMINISTRATIVO
+===================================== */
+
+.admin {
+    background: #fff;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.btn-secondary {
+    background: #333;
+}
+
+.btn-secondary:hover {
+    background: #111;
+}
+
+.pedido-card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    background: #fafafa;
+}
+
+.pedido-card h4 {
+    margin-bottom: 8px;
+}
+
+.pedido-card p {
+    overflow-wrap: anywhere;
+}
+
+.pedido-card select {
+    padding: 9px;
+    margin-top: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+footer {
+    background: #292929;
+    color: white;
+    text-align: center;
+    padding: 40px 10px;
+}
+
+footer h2 {
+    letter-spacing: 3px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #ddd;
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 850px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .grade-sentimentos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .sentimentos-intro {
+        padding: 45px 20px;
+        margin-bottom: 45px;
+    }
+
+    .resultado-sentimento {
+        padding: 25px 20px;
+    }
+
+    .logo-central {
+        width: 45px;
+        height: 45px;
+    }
+
+    .identidade span {
+        font-size: 17px;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .grade-sentimentos {
+        gap: 10px;
+    }
+
+    .sentimento {
+        padding: 20px 8px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =====================================
+   CONHEÇA JESUS
+===================================== */
+
+.jesus {
+    padding: 0;
+    background: var(--fundo);
+    text-align: center;
+}
+
+.jesus-hero {
+    padding: 100px 8%;
+    background: var(--bege);
+}
+
+.jesus-hero h2 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 18px 0;
+}
+
+.jesus-hero h2 span {
+    color: var(--vermelho);
+}
+
+.jesus-hero p {
+    max-width: 570px;
+    margin: 0 auto 30px;
+    color: #555;
+}
+
+.historia-jesus,
+.transformacao-jesus,
+.leitura-jesus {
+    padding: 85px 8%;
+}
+
+.titulo-jesus {
+    margin-bottom: 40px;
+}
+
+.titulo-jesus h3,
+.transformacao-jesus h3,
+.leitura-jesus h3 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 12px 0;
+}
+
+.titulo-jesus p,
+.transformacao-jesus > p,
+.leitura-jesus > p {
+    max-width: 600px;
+    margin: auto;
+    color: #777;
+}
+
+.etapas-jesus {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.etapa-jesus {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 9px;
+    text-align: left;
+    border: 1px solid #e8e2d9;
+}
+
+.etapa-jesus > span {
+    color: var(--vermelho);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.etapa-jesus h4 {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.etapa-jesus p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.etapa-jesus strong {
+    color: var(--vermelho);
+    font-size: 12px;
+}
+
+.transformacao-jesus {
+    background: #292929;
+    color: white;
+}
+
+.transformacao-jesus > p {
+    color: #ccc;
+}
+
+.temas-jesus {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 850px;
+    margin: 40px auto 0;
+}
+
+.tema-jesus {
+    background: #fff;
+    color: var(--texto);
+    padding: 24px 10px;
+    border-radius: 8px;
+}
+
+.tema-jesus span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.tema-jesus:hover,
+.tema-jesus.ativo {
+    background: var(--vermelho);
+    color: white;
+}
+
+.resultado-tema-jesus {
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 28px;
+    background: white;
+    color: var(--texto);
+    border-radius: 9px;
+    text-align: left;
+}
+
+.resultado-tema-jesus[hidden] {
+    display: none;
+}
+
+.resultado-tema-jesus h4 {
+    color: var(--vermelho);
+    font-size: 22px;
+}
+
+.resultado-tema-jesus p {
+    margin: 12px 0;
+}
+
+.resultado-tema-jesus strong {
+    color: var(--vermelho);
+}
+
+.plano-leitura {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    max-width: 900px;
+    margin: 35px auto 0;
+}
+
+.plano-leitura div {
+    background: white;
+    border: 1px solid #e7e1d8;
+    border-radius: 8px;
+    padding: 20px 10px;
+}
+
+.plano-leitura strong {
+    color: var(--vermelho);
+    font-size: 13px;
+}
+
+.plano-leitura p {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.convite-jesus {
+    background: var(--bege);
+    padding: 75px 8%;
+}
+
+.convite-jesus h3 {
+    max-width: 650px;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 15px auto;
+}
+
+.convite-jesus > p {
+    max-width: 570px;
+    margin: 15px auto;
+}
+
+.versiculo-final {
+    font-style: italic;
+    color: #555;
+}
+
+.versiculo-final strong {
+    display: block;
+    color: var(--vermelho);
+    margin-top: 8px;
+    font-style: normal;
+}
+
+.convite-jesus .btn {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .etapas-jesus {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .plano-leitura {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .etapas-jesus {
+        grid-template-columns: 1fr;
+    }
+
+    .temas-jesus {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .plano-leitura {
+        grid-template-columns: 1fr;
+    }
+
+    .historia-jesus,
+    .transformacao-jesus,
+    .leitura-jesus {
+        padding: 60px 6%;
+    }
+
+}

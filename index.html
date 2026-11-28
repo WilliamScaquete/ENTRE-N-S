@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ENTRE NÓS - Uma vida entrelaçada com Deus. Um espaço de fé, reflexão e conexão.">
+
+    <title>ENTRE NÓS | Uma vida entrelaçada com Deus</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <a href="#inicio" class="identidade">
+
+            <img src="imagens/logo-central.png"
+                 alt="Central Jovem"
+                 class="logo-central">
+
+            <span>ENTRE <strong>NÓS.</strong></span>
+
+        </a>
+
+        <nav class="barra">
+
+            <a href="#inicio">Início</a>
+            <a href="#sentimentos">Sentimentos</a>
+            <a href="#devocional">Devocional</a>
+            <a href="#oracao">Oração</a>
+            <a href="#jesus">Jesus</a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- INÍCIO -->
+
+        <section class="hero" id="inicio">
+
+            <p class="eyebrow">UMA VIDA ENTRELAÇADA COM DEUS</p>
+
+            <h1>ENTRE <span>NÓS.</span></h1>
+
+            <p class="hero-text">
+                Existem conexões que transformam histórias.
+                Nossa maior conexão começa em Deus.
+            </p>
+
+            <a href="#sentimentos" class="btn">
+                Comece por aqui
+            </a>
+
+        </section>
+
+
+        <!-- SENTIMENTOS -->
+
+        <section class="sentimentos" id="sentimentos">
+
+            <div class="sentimentos-intro">
+
+                <span class="etiqueta">UM ESPAÇO PARA VOCÊ</span>
+
+                <h2>Como está o seu <span>coração?</span></h2>
+
+                <p>
+                    Todos nós passamos por diferentes momentos.
+                    Queremos convidar você a parar um pouquinho,
+                    refletir e encontrar uma palavra na Bíblia
+                    para acompanhar sua caminhada.
+                </p>
+
+            </div>
+
+
+            <div class="sentimentos-conteudo">
+
+                <div class="titulo-escolha">
+
+                    <h3>O que você está sentindo?</h3>
+
+                    <p>
+                        Selecione o sentimento que mais representa
+                        o seu momento.
+                    </p>
+
+                </div>
+
+
+                <div class="grade-sentimentos">
+
+                    <button type="button" class="sentimento" data-tipo="ansiedade" aria-pressed="false">
+                        <span class="emoji">🌧️</span>
+                        <strong>Ansiedade</strong>
+                    </button>
+
+                    <button type="button" class="sentimento" data-tipo="alegria" aria-pressed="false">
+                        <span class="emoji">☀️</span>
+                        <strong>Alegria</strong>
+                    </button>
+
+                    <button type="button" class="sentimento" data-tipo="medo" aria-pressed="false">
+                        <span class="emoji">🌙</span>
+                        <strong>Medo</strong>
+                    </button>
+
+                    <button type="button" class="sentimento" data-tipo="tristeza" aria-pressed="false">
+                        <span class="emoji">☁️</span>
+                        <strong>Tristeza</strong>
+                    </button>
+
+                    <button type="button" class="sentimento" data-tipo="solidao" aria-pressed="false">
+                        <span class="emoji">🕊️</span>
+                        <strong>Solidão</strong>
+                    </button>
+
+                    <button type="button" class="sentimento" data-tipo="gratidao" aria-pressed="false">
+                        <span class="emoji">🤍</span>
+                        <strong>Gratidão</strong>
+                    </button>
+
+                    <button type="button" class="sentimento" data-tipo="cansaco" aria-pressed="false">
+                        <span class="emoji">🌿</span>
+                        <strong>Cansaço</strong>
+                    </button>
+
+                    <button type="button" class="sentimento" data-tipo="esperanca" aria-pressed="false">
+                        <span class="emoji">🌅</span>
+                        <strong>Esperança</strong>
+                    </button>
+
+                </div>
+
+
+                <!-- RESULTADO -->
+
+                <div class="resultado-sentimento" id="resultadoSentimento" hidden>
+
+                    <span class="etiqueta">UMA PALAVRA PARA SEU MOMENTO</span>
+
+                    <h3 id="tituloResultado"></h3>
+
+                    <p id="mensagemResultado"></p>
+
+                    <div class="caixa-versiculo">
+
+                        <strong>UMA PASSAGEM PARA LER</strong>
+
+                        <p id="versiculoResultado"></p>
+
+                    </div>
+
+                    <div class="caixa-reflexao">
+
+                        <strong>PARA REFLETIR</strong>
+
+                        <p id="reflexaoResultado"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DEVOCIONAL -->
+
+        <section class="devotional" id="devocional">
+
+            <p class="eyebrow">UM TEMPO COM DEUS</p>
+
+            <h2>Desacelere. Deus também está nos detalhes.</h2>
+
+            <p>
+                Em meio a tantas coisas acontecendo,
+                reserve um momento para se conectar com Deus.
+            </p>
+
+            <div class="devotional-card">
+
+                <h3>Confie no Senhor</h3>
+
+                <p>
+                    Leia Provérbios 3:5-6 e reflita sobre
+                    como você tem confiado em Deus
+                    nas suas decisões.
+                </p>
+
+                <span>Provérbios 3:5-6</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- PEDIDOS DE ORAÇÃO -->
+
+        <section id="oracao">
+
+            <div class="section-title">
+
+                <p class="eyebrow">ESTAMOS AQUI</p>
+
+                <h2>Você não está sozinho.</h2>
+
+                <p>
+                    Compartilhe seu pedido de oração.
+                    Queremos caminhar com você.
+                </p>
+
+            </div>
+
+
+            <form id="formularioOracao" class="prayer-form">
+
+                <label for="nome">Seu nome (opcional)</label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    maxlength="80"
+                    placeholder="Como podemos chamar você?"
+                >
+
+                <label for="pedido">Seu pedido de oração</label>
+
+                <textarea
+                    id="pedido"
+                    maxlength="2000"
+                    placeholder="Escreva aqui o que está em seu coração..."
+                    required
+                ></textarea>
+
+                <label class="privacy">
+
+                    <input type="checkbox" id="consentimento" required>
+
+                    Autorizo o envio deste pedido à equipe de oração
+                    para que possa ser acompanhado.
+
+                </label>
+
+                <button type="submit" id="btnEnviar">
+                    Enviar pedido
+                </button>
+
+                <p id="mensagemFormulario" aria-live="polite"></p>
+
+                <small>
+                    Seu pedido será acessível à equipe autorizada.
+                    Evite incluir informações pessoais sensíveis.
+                </small>
+
+            </form>
+
+        </section>
+
+
+        <!-- CONHEÇA JESUS -->
+
+        
+<!-- CONHEÇA JESUS -->
+
+<section class="jesus" id="jesus">
+
+    <div class="jesus-hero">
+
+        <span class="etiqueta">O COMEÇO DE UMA NOVA HISTÓRIA</span>
+
+        <h2>Você conhece <span>Jesus?</span></h2>
+
+        <p>
+            Talvez você já tenha ouvido falar sobre Ele.
+            Mas você já parou para conhecer quem Ele realmente é?
+        </p>
+
+        <a href="#historiaJesus" class="btn">
+            Quero conhecer
+        </a>
+
+    </div>
+
+
+    <!-- HISTÓRIA DE JESUS -->
+
+    <div class="historia-jesus" id="historiaJesus">
+
+        <div class="titulo-jesus">
+
+            <span class="etiqueta">MAIS DO QUE UMA HISTÓRIA</span>
+
+            <h3>Quem é Jesus?</h3>
+
+            <p>
+                Conhecer Jesus é descobrir o amor de Deus
+                revelado ao mundo.
+            </p>
+
+        </div>
+
+
+        <div class="etapas-jesus">
+
+            <article class="etapa-jesus">
+                <span>01</span>
+                <h4>Ele veio até nós</h4>
+                <p>
+                    Jesus veio ao mundo para revelar o amor
+                    de Deus e se aproximar da humanidade.
+                </p>
+                <strong>João 1:14</strong>
+            </article>
+
+            <article class="etapa-jesus">
+                <span>02</span>
+                <h4>Ele nos ensinou a amar</h4>
+                <p>
+                    Sua vida foi marcada pelo amor,
+                    pela compaixão e pelo cuidado com as pessoas.
+                </p>
+                <strong>João 13:34-35</strong>
+            </article>
+
+            <article class="etapa-jesus">
+                <span>03</span>
+                <h4>Ele entregou sua vida</h4>
+                <p>
+                    Na cruz, Jesus demonstrou o amor de Deus
+                    e ofereceu perdão e reconciliação.
+                </p>
+                <strong>Romanos 5:8</strong>
+            </article>
+
+            <article class="etapa-jesus">
+                <span>04</span>
+                <h4>Ele ressuscitou</h4>
+                <p>
+                    A ressurreição de Jesus é o fundamento
+                    da nossa esperança e da fé cristã.
+                </p>
+                <strong>1 Coríntios 15:3-4</strong>
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- O QUE JESUS NOS OFERECE -->
+
+    <div class="transformacao-jesus">
+
+        <span class="etiqueta">UMA VIDA COM ELE</span>
+
+        <h3>O que encontramos em Jesus?</h3>
+
+        <p>
+            Mais do que respostas, encontramos uma nova
+            maneira de viver.
+        </p>
+
+        <div class="temas-jesus">
+
+            <button type="button" class="tema-jesus"
+                data-tema="perdao">
+                <span>🤍</span>
+                Perdão
+            </button>
+
+            <button type="button" class="tema-jesus"
+                data-tema="proposito">
+                <span>🌱</span>
+                Propósito
+            </button>
+
+            <button type="button" class="tema-jesus"
+                data-tema="amor">
+                <span>❤️</span>
+                Amor
+            </button>
+
+            <button type="button" class="tema-jesus"
+                data-tema="esperanca">
+                <span>☀️</span>
+                Esperança
+            </button>
+
+        </div>
+
+        <div class="resultado-tema-jesus" id="resultadoTemaJesus" hidden>
+
+            <h4 id="tituloTemaJesus"></h4>
+
+            <p id="textoTemaJesus"></p>
+
+            <strong id="versiculoTemaJesus"></strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMECE A LER -->
+
+    <div class="leitura-jesus">
+
+        <span class="etiqueta">SEU PRIMEIRO PASSO</span>
+
+        <h3>Comece pelo Evangelho de João.</h3>
+
+        <p>
+            Uma jornada para conhecer a vida, os ensinamentos
+            e a identidade de Jesus.
+        </p>
+
+        <div class="plano-leitura">
+
+            <div>
+                <strong>Dia 01</strong>
+                <p>João 1:1-18</p>
+            </div>
+
+            <div>
+                <strong>Dia 02</strong>
+                <p>João 3:1-21</p>
+            </div>
+
+            <div>
+                <strong>Dia 03</strong>
+                <p>João 4:1-26</p>
+            </div>
+
+            <div>
+                <strong>Dia 04</strong>
+                <p>João 10:1-18</p>
+            </div>
+
+            <div>
+                <strong>Dia 05</strong>
+                <p>João 14:1-14</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONVITE FINAL -->
+
+    <div class="convite-jesus">
+
+        <span class="etiqueta">UM CONVITE PARA VOCÊ</span>
+
+        <h3>Conhecer Jesus pode ser o começo de tudo.</h3>
+
+        <p>
+            Não se trata apenas de saber sobre Ele,
+            mas de construir um relacionamento com Deus
+            através de Jesus.
+        </p>
+
+        <p class="versiculo-final">
+            "Eu sou o caminho, a verdade e a vida."
+            <strong>João 14:6</strong>
+        </p>
+
+        <a href="#oracao" class="btn">
+            Quero conversar com Deus
+        </a>
+
+    </div>
+
+</section>
+
+
+        <!-- PAINEL ADMINISTRATIVO -->
+
+        <section class="admin" id="admin">
+
+            <div class="section-title">
+
+                <p class="eyebrow">ÁREA RESTRITA</p>
+
+                <h2>Painel da equipe</h2>
+
+                <p>
+                    Acesso exclusivo aos responsáveis pelos pedidos.
+                </p>
+
+            </div>
+
+
+            <form id="formularioLogin" class="login-form">
+
+                <label for="emailAdmin">E-mail</label>
+
+                <input
+                    type="email"
+                    id="emailAdmin"
+                    required
+                    placeholder="E-mail da equipe"
+                >
+
+                <label for="senhaAdmin">Senha</label>
+
+                <input
+                    type="password"
+                    id="senhaAdmin"
+                    required
+                    placeholder="Sua senha"
+                >
+
+                <button type="submit">
+                    Entrar no painel
+                </button>
+
+                <p id="mensagemLogin" aria-live="polite"></p>
+
+            </form>
+
+
+            <div id="painelPedidos" hidden>
+
+                <div class="admin-header">
+
+                    <h3>Pedidos recebidos</h3>
+
+                    <button type="button" id="btnSair" class="btn-secondary">
+                        Sair
+                    </button>
+
+                </div>
+
+                <div id="listaPedidos"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <h2>ENTRE <span>NÓS.</span></h2>
+
+        <p>Uma vida entrelaçada com Deus.</p>
+
+        <p>© 2027 ENTRE NÓS. | Central Jovem</p>
+
+    </footer>
+
+</body>
+</html>
