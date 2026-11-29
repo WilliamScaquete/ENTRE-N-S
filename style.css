@@ -852,3 +852,197 @@ footer p {
     }
 
 }
+
+
+/* =====================================
+   AJUSTES DE CORES E COMPATIBILIDADE
+   ENTRE NÓS — CELULARES
+   ===================================== */
+
+/* Mantém a aparência clara em qualquer dispositivo */
+
+html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-color: #f8f6f1;
+    color: #292929;
+}
+
+/* Evita alterações automáticas nos controles */
+
+button,
+input,
+textarea,
+select {
+    color-scheme: light;
+    font-family: Arial, sans-serif;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+    background-color: #ffffff;
+    color: #292929;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #777777;
+    opacity: 1;
+}
+
+/* Proteção contra modo escuro automático */
+
+@media (prefers-color-scheme: dark) {
+
+    body {
+        background-color: #f8f6f1;
+        color: #292929;
+    }
+
+    header {
+        background-color: #ffffff;
+    }
+
+    nav a {
+        color: #292929;
+    }
+
+    .hero,
+    .jesus {
+        background-color: #eee9df;
+        color: #292929;
+    }
+
+    #sentimentos,
+    #oracao {
+        background-color: #f8f6f1;
+        color: #292929;
+    }
+
+    .feelings-grid button {
+        background-color: #ffffff;
+        color: #292929;
+    }
+
+    .feeling-result,
+    .prayer-form,
+    .login-form,
+    .devotional-card {
+        background-color: #ffffff;
+        color: #292929;
+    }
+
+    .devotional,
+    footer {
+        background-color: #292929;
+        color: #ffffff;
+    }
+
+    .admin {
+        background-color: #ffffff;
+        color: #292929;
+    }
+
+    .pedido-card {
+        background-color: #fafafa;
+        color: #292929;
+    }
+
+    input:not([type="checkbox"]),
+    textarea,
+    select {
+        background-color: #ffffff;
+        color: #292929;
+        border-color: #dddddd;
+    }
+
+    .sentimentos-intro {
+        background-color: #eee9df;
+        color: #292929;
+    }
+
+    .etapa-jesus,
+    .tema-jesus,
+    .plano-leitura div {
+        background-color: #ffffff;
+        color: #292929;
+    }
+
+    .transformacao-jesus {
+        background-color: #292929;
+        color: #ffffff;
+    }
+
+}
+
+/* Ajustes complementares para celulares */
+
+@media screen and (max-width: 700px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    header {
+        width: 100%;
+        padding: 15px 5%;
+    }
+
+    .identidade,
+    .logo {
+        flex-shrink: 0;
+    }
+
+    .logo-central {
+        max-width: 55px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        background-color: #eee9df;
+    }
+
+    .sentimentos-intro {
+        background-color: #eee9df;
+    }
+
+    .resultado-sentimento {
+        background-color: #ffffff;
+    }
+
+    .devotional {
+        background-color: #292929;
+    }
+
+    .jesus {
+        background-color: #eee9df;
+    }
+
+    .admin-header {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* Corrige o destaque de toque em celulares */
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
