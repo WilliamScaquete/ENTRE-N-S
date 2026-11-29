@@ -10,6 +10,8 @@
 }
 
 :root {
+    color-scheme: light;
+
     --bege: #eee9df;
     --fundo: #f8f6f1;
     --vermelho: #a52d32;
