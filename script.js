@@ -12,9 +12,9 @@
 // Vá em Project Settings > API.
 // Copie a Project URL e a chave publishable (ou anon).
 
-const SUPABASE_URL = "COLOQUE_SUA_PROJECT_URL";
+const SUPABASE_URL = "https://udkcibcryrumdmgxvyyd.supabase.co/rest/v1/";
 
-const SUPABASE_KEY = "COLOQUE_SUA_PUBLISHABLE_KEY";
+const SUPABASE_KEY = "sb_publishable_zKsxrjuSYz7nr9URXmcz_w_dcLRoGSP";
 
 let supabaseClient = null;
 
